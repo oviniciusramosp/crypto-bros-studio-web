@@ -11,6 +11,10 @@ const shim = (p: string) => path.resolve(__dirname, 'src/shims', p);
 // only need to resolve at bundle time.
 export default defineConfig({
   plugins: [react()],
+  // Dedicated port so the Studio never shares the default Vite origin (localhost:5173)
+  // with other local projects.
+  server: { port: 5180, strictPort: true },
+  preview: { port: 5180, strictPort: true },
   define: {
     global: 'window',
     __DEV__: 'true',

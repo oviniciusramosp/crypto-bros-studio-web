@@ -6,10 +6,19 @@ const OWNER = 'oviniciusramosp';
 const REPO = 'crypto-bros-content';
 const BRANCH = 'main';
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
-const TOKEN_KEY = 'cbros_gh_pat';
+const LEGACY_TOKEN_KEY = 'cbros_gh_pat';
 
-export const getToken = () => localStorage.getItem(TOKEN_KEY) || '';
-export const setToken = (t: string) => localStorage.setItem(TOKEN_KEY, t);
+// The write-scoped PAT lives only in memory: any script on the same origin can read
+// web storage, so it is never persisted and must be re-entered after a reload.
+let token = '';
+try {
+  localStorage.removeItem(LEGACY_TOKEN_KEY);
+} catch {}
+
+export const getToken = () => token;
+export const setToken = (t: string) => {
+  token = t;
+};
 
 export interface PostMeta {
   id: string;

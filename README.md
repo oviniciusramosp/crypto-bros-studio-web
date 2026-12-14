@@ -24,7 +24,7 @@ small shims in `src/shims/` (skia/video/charts = placeholder; expo-image →
 
 ```bash
 npm install
-npm run dev   # http://localhost:5173
+npm run dev   # http://localhost:5180
 ```
 
 Requires the `crypto-bros-app` repo checked out as a sibling directory.
